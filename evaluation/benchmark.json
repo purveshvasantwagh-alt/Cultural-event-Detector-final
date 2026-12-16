@@ -1,0 +1,744 @@
+{
+  "annotation_note": "Labels are filename/knowledge-base suggestions. Visually verify every image, then change annotation_status to verified before reporting metrics. Four labels (ma, qiapo, sami_ga, tea_ceremony) were corrected to match knowledge-base titles.",
+  "samples": [
+    {
+      "image": "african_tribal_mask.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "African Tribal Masks",
+      "expected_aliases": [
+        "African tribal mask",
+        "ritual mask",
+        "ceremonial mask",
+        "west african mask",
+        "ancestral mask",
+        "African art mask",
+        "Dogon mask",
+        "Baule mask",
+        "Yoruba mask",
+        "Fang mask",
+        "Guro mask"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "andean_weaving.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Andean Weaving",
+      "expected_aliases": [
+        "Andean weaving",
+        "Andean textile",
+        "Peruvian weaving",
+        "Quechua weaving",
+        "Aymara textile"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "aso_oke.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Aso Oke",
+      "expected_aliases": [
+        "Aso Oke",
+        "Yoruba aso oke",
+        "Nigerian woven fabric",
+        "Aso-oke",
+        "Aso oke fabric",
+        "Etu",
+        "Sanyan",
+        "Alaari"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "awa_odori.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Awa Odori",
+      "expected_aliases": [
+        "Awa Odori",
+        "Awa Dance",
+        "Tokushima Dance Festival",
+        "Tokushima Bon Dance"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "batik.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Batik",
+      "expected_aliases": [
+        "Batik",
+        "Indonesian batik",
+        "Javanese batik",
+        "batik tulis",
+        "batik cap",
+        "batik sarong"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "berber_carpet_weaving.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Berber Carpet Weaving",
+      "expected_aliases": [
+        "Berber carpet",
+        "Moroccan carpet",
+        "Amazigh rug",
+        "Beni Ourain",
+        "Berber rug"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "buddhist_prayer_flags.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Buddhist Prayer Flags",
+      "expected_aliases": [
+        "Prayer flags",
+        "Tibetan prayer flags",
+        "Lung ta",
+        "windhorse flags",
+        "dar cho",
+        "Windhorse prayer flags",
+        "Tibetan flag string"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "candomble.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Candomblé Ritual",
+      "expected_aliases": [
+        "Candomblé",
+        "Candomble",
+        "Afro-Brazilian ritual",
+        "Orixá ceremony",
+        "Candomblé Ketu",
+        "Candomblé Angola",
+        "Candomblé Jeje"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "carnival_in_brazil.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Carnival in Brazil",
+      "expected_aliases": [
+        "Brazilian Carnival",
+        "Carnaval",
+        "Rio Carnival",
+        "Carnaval do Brasil"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "ceilidh_gathering.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Ceilidh Gathering",
+      "expected_aliases": [
+        "Ceilidh",
+        "Scottish ceilidh",
+        "kaylee",
+        "ceilidh dance",
+        "cèilidh",
+        "Irish ceilidh",
+        "ceilidh night"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "chinese_new_year.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Chinese New Year",
+      "expected_aliases": [
+        "Chinese New Year",
+        "Spring Festival",
+        "Lunar New Year",
+        "CNY",
+        "Chunjie",
+        "Guonian"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "day_of_the_dead.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Day of the Dead",
+      "expected_aliases": [
+        "Day of the Dead",
+        "Día de Muertos",
+        "Día de los Muertos",
+        "All Souls Day",
+        "Dia de los Difuntos",
+        "Day of the Dead Mexico",
+        "Dia de Muertos Mexico"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "diwali.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Diwali",
+      "expected_aliases": [
+        "Diwali",
+        "Deepavali",
+        "Dipavali",
+        "Festival of Lights",
+        "Deepawali",
+        "Row of lights",
+        "Diwali festival",
+        "Kali Puja",
+        "Bandi Chhor Divas",
+        "Tihar",
+        "Swanti"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "eid_al_fitr.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Eid al-Fitr",
+      "expected_aliases": [
+        "Eid al-Fitr",
+        "Eid",
+        "Eid ul-Fitr",
+        "Sweet Eid",
+        "Lesser Eid",
+        "End of Ramadan festival",
+        "Eid Mubarak"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "fado_music.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Fado Music",
+      "expected_aliases": [
+        "Fado",
+        "Portuguese fado",
+        "Fado music",
+        "Fado singing",
+        "Fadista",
+        "Fado de Lisboa",
+        "Coimbra fado",
+        "Fado tradicional"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "greek_orthodox_easter.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Greek Orthodox Easter",
+      "expected_aliases": [
+        "Greek Orthodox Easter",
+        "Pascha",
+        "Greek Easter",
+        "Orthodox Easter",
+        "Easter Greece",
+        "Anastasi",
+        "Easter Orthodox",
+        "Holy Pascha"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "hanbok.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Hanbok",
+      "expected_aliases": [
+        "Hanbok",
+        "Korean hanbok",
+        "Korean Traditional Dress",
+        "traditional Korean dress",
+        "chima jeogori",
+        "hanbok outfit"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "holi.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Holi Festival",
+      "expected_aliases": [
+        "Holi",
+        "Holi Festival",
+        "festival of colors",
+        "color festival",
+        "Phagwah",
+        "Dol Jatra",
+        "Dol Purnima",
+        "Holi Milan",
+        "Braj Holi",
+        "Lathmar Holi"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "inukshuk.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Inukshuk",
+      "expected_aliases": [
+        "Inukshuk",
+        "Inuksuk",
+        "Inuit stone marker",
+        "inuksugaq",
+        "Inunnguaq",
+        "Stone cairn arctic",
+        "Nunavut inukshuk"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "kente_cloth.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Kente Cloth",
+      "expected_aliases": [
+        "Kente",
+        "Kente cloth",
+        "Ashanti kente",
+        "Ghanaian kente",
+        "Nwentoma",
+        "Kente fabric",
+        "Ewe kente",
+        "Asante kente"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "kimono.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Kimono",
+      "expected_aliases": [
+        "Kimono",
+        "Japanese kimono",
+        "traditional kimono",
+        "furisode",
+        "yukata",
+        "formal kimono",
+        "silk kimono"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "lavash_bread_tradition.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Lavash Bread",
+      "expected_aliases": [
+        "Lavash",
+        "Armenian lavash",
+        "Tonir bread",
+        "Flatbread lavash",
+        "Lavash bread",
+        "Caucasian lavash",
+        "Lavash Bread Tradition"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "ma.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Māori Haka",
+      "expected_aliases": [
+        "Maori haka",
+        "haka",
+        "Maori war dance",
+        "Maori performance",
+        "Maori warriors"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "maasai_beadwork.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Maasai Beadwork",
+      "expected_aliases": [
+        "Maasai beadwork",
+        "Maasai jewelry",
+        "East African beadwork",
+        "Maa beadwork",
+        "Maasai beaded necklace",
+        "Enkonare",
+        "Maasai collar",
+        "Moran beadwork"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "mate_sharing.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Mate Sharing",
+      "expected_aliases": [
+        "Mate",
+        "Yerba mate",
+        "Mate sharing",
+        "Mate drinking",
+        "Cebar mate",
+        "Mate uruguayo",
+        "Mate argentino",
+        "Chimarrão (Brazil)"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "moroccan_mint_tea.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Moroccan Mint Tea",
+      "expected_aliases": [
+        "Moroccan mint tea",
+        "Atai",
+        "Maghrebi mint tea",
+        "Berber whiskey",
+        "Touareg tea",
+        "Mint tea morocco",
+        "Maghrebi tea"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "Native_american_powwow.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Native American Powwow",
+      "expected_aliases": [
+        "Powwow",
+        "Native American powwow",
+        "indigenous gathering",
+        "wacipi",
+        "intertribal gathering",
+        "tribal dance",
+        "pow wow",
+        "pow-wow"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "navratri.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Navratri",
+      "expected_aliases": [
+        "Navratri",
+        "Garba night",
+        "Dandiya Raas",
+        "Nine nights festival",
+        "Durga Puja",
+        "Dussehra",
+        "Vijayadashami"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "nowruz.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Nowruz",
+      "expected_aliases": [
+        "Nowruz",
+        "Persian New Year",
+        "Norouz",
+        "Navroz",
+        "Spring New Year",
+        "Iranian New Year",
+        "Nowruz festival",
+        "Norooz"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "obon_festival.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Obon Festival",
+      "expected_aliases": [
+        "Obon",
+        "Bon Festival",
+        "Bon Odori",
+        "Toro Nagashi"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "Oktoberfest.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Oktoberfest",
+      "expected_aliases": [
+        "Oktoberfest",
+        "Munich Oktoberfest",
+        "Wiesn",
+        "Bavarian festival",
+        "Oktoberfest Munich",
+        "Bierfest",
+        "Beer festival",
+        "Trachtenfest"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "peking_opera.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Peking Opera",
+      "expected_aliases": [
+        "Peking Opera",
+        "Beijing Opera",
+        "Jingju",
+        "Chinese opera"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "pho.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Pho",
+      "expected_aliases": [
+        "Pho",
+        "Vietnamese noodle soup",
+        "phở",
+        "Pho bo",
+        "Pho ga",
+        "Phở bò",
+        "Phở gà",
+        "Vietnamese pho"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "pierogi.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Pierogi",
+      "expected_aliases": [
+        "Pierogi",
+        "Polish pierogi",
+        "pierogies",
+        "vareniki",
+        "pierogi ruskie",
+        "perogi",
+        "pierogy",
+        "pierogis"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "pysanka_eggs.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Pysanka Eggs",
+      "expected_aliases": [
+        "Pysanka",
+        "Ukrainian Easter egg",
+        "Pysanky",
+        "Decorated egg",
+        "Pysanka egg",
+        "Ukrainian pysanka"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "qiapo.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Qipao",
+      "expected_aliases": [
+        "cheongsam",
+        "Chinese dress",
+        "qipao dress"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "ramadan.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Ramadan",
+      "expected_aliases": [
+        "Ramadan",
+        "Ramazan",
+        "Ramadhan",
+        "Ramzan",
+        "Month of fasting",
+        "Ramadan Mubarak"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "sami_ga.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Sami Gákti",
+      "expected_aliases": [
+        "gakti",
+        "gákti",
+        "Sami dress",
+        "Sami clothing",
+        "Sami traditional dress"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "Sari.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Sari",
+      "expected_aliases": [
+        "Sari",
+        "Saree",
+        "Indian sari",
+        "traditional drape",
+        "south asian sari",
+        "sari dress",
+        "tamil sari",
+        "bengali sari",
+        "kerala sari",
+        "silk saree"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "songkran.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Songkran",
+      "expected_aliases": [
+        "Songkran",
+        "Thai Water Festival",
+        "Thai New Year",
+        "Songkran Festival",
+        "Pee Mai Songkran"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "tango.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Tango",
+      "expected_aliases": [
+        "Tango",
+        "Argentine Tango",
+        "Tango dance",
+        "Tango music",
+        "Milonga",
+        "Tango argentino"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "tea_ceremony.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Japanese Tea Ceremony",
+      "expected_aliases": [
+        "tea ceremony",
+        "chanoyu",
+        "chado",
+        "sado",
+        "matcha ceremony"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "tet_festival.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Tet Festival",
+      "expected_aliases": [
+        "Tet",
+        "Tet Nguyen Dan",
+        "Tết Nguyên Đán",
+        "Vietnamese New Year",
+        "Tet festival",
+        "Tet holiday",
+        "Tet celebration"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "thanksgiving.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Thanksgiving",
+      "expected_aliases": [
+        "Thanksgiving",
+        "Thanksgiving Day",
+        "US Thanksgiving",
+        "Turkey Day",
+        "American Thanksgiving",
+        "Thanksgiving holiday"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "tibetan_monastery_rituals.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Tibetan Monastery Rituals",
+      "expected_aliases": [
+        "Tibetan Buddhist ritual",
+        "monastery puja",
+        "Tibetan ceremony",
+        "Gompa ritual",
+        "Tibetan Buddhist ceremony"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "turkish_coffee_tradition.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Turkish Coffee",
+      "expected_aliases": [
+        "Turkish coffee",
+        "Türk kahvesi",
+        "Greek coffee",
+        "Armenian coffee",
+        "Arabic coffee (similar but not identical)",
+        "Ibrik coffee",
+        "Cezve coffee",
+        "Turkish Coffee Tradition"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "vesak.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Vesak",
+      "expected_aliases": [
+        "Vesak",
+        "Buddha Purnima",
+        "Buddha Day",
+        "Vesakha",
+        "Wesak",
+        "Visakha Bucha",
+        "Buddha's Birthday",
+        "Buddha Jayanti"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "whirling_dervishes.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Whirling Dervishes",
+      "expected_aliases": [
+        "Whirling Dervishes",
+        "Mevlevi order",
+        "Mevlevi dervishes",
+        "Sufi whirling"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "yakshagana.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Yakshagana",
+      "expected_aliases": [
+        "Yakshagana",
+        "Yakshagana dance",
+        "Karnataka theatre",
+        "Yakshaganam",
+        "Yakshagana Bayalata",
+        "Yakshagana dance drama"
+      ],
+      "annotation_status": "verified"
+    },
+    {
+      "image": "yoruba_festival_traditions.jpg",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "expected_entity": "Yoruba Festival",
+      "expected_aliases": [
+        "Yoruba festival",
+        "Egungun festival",
+        "Oyo festival",
+        "Yoruba celebration",
+        "Orisha festival",
+        "Osun-Osogbo",
+        "Sango festival",
+        "Eyo festival",
+        "Yoruba masquerade",
+        "Yoruba Festival Traditions"
+      ],
+      "annotation_status": "verified"
+    }
+  ]
+}

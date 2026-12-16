@@ -1,0 +1,49 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & packaging
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Environment variables & secrets
+.env
+.env.*
+!.env.example
+
+# Model weights, caches, and offload directories
+models/llava_offload/
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.gguf
+*.onnx
+huggingface/
+
+# Regenerated data & vector store artifacts (optional: remove lines if you want them tracked)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/embeddings.npy
+vector_db/faiss_index.index
+vector_db/metadata.pkl
+
+# Generated evaluation outputs (optional: keep if you want benchmark snapshots in Git)
+evaluation/results/*.csv
+evaluation/results/*.json
+
+# Jupyter / IPython checkpoints
+.ipynb_checkpoints/
+
+# VS Code & OS files
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
