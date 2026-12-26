@@ -1,0 +1,6 @@
+# Colab already has torch, numpy, pandas, pillow and matplotlib. Install only what is missing.
+transformers>=4.46.0,<5
+accelerate>=0.34.0
+bitsandbytes>=0.46.1
+sentencepiece>=0.2.0
+protobuf>=4.25.3
