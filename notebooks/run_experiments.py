@@ -5,7 +5,7 @@ Usage (from the project folder, on a machine with a GPU, e.g. Colab T4):
     python notebooks/run_experiments.py                          # all 50 images
     python notebooks/run_experiments.py --resume                 # continue after a disconnect
 
-Results go to evaluation/results/. Progress is saved after every image, so a Colab
+Results go to results/. Progress is saved after every image, so a Colab
 disconnect does not lose finished work.
 """
 import argparse
@@ -30,7 +30,7 @@ from utils.config import DATA_PATH, TEST_IMAGE_DIR, VLM_MODEL_NAME, VLM_USE_4BIT
 from vlm.llava_inference import LLaVAInference
 
 BENCHMARK = PROJECT_ROOT / "evaluation" / "benchmark.json"
-OUTPUT = PROJECT_ROOT / "evaluation" / "results"
+OUTPUT = PROJECT_ROOT / "results"
 DEFAULT_QUESTION = "What cultural tradition, ritual, or symbolism is shown in this image?"
 TOP_K = 3
 
@@ -138,6 +138,8 @@ def main():
                 "retrieved_context": pair["rag"].get("retrieved_context", ""),
                 "retrieved_titles": titles,
                 "retrieved_top1_correct": bool(titles) and any(names_match(n, titles[0]) for n in names),
+                "retrieval_only_hit": bool(titles) and evaluator.score_response(
+                    titles[0], sample["expected_entity"], sample.get("expected_aliases", []))["f1_score"] == 1.0,
                 "retrieval_confidence": _jsonable(pair["rag"].get("retrieval_confidence")),
                 "baseline_scores": score["baseline_scores"],
                 "rag_scores": score["rag_scores"], "delta": score["delta"],

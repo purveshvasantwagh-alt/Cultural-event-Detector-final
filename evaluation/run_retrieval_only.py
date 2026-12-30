@@ -4,13 +4,12 @@ Put this file in  evaluation/  of your project and run from the project folder:
     python evaluation/run_retrieval_only.py
 
 What it measures (against the labels in evaluation/benchmark.json):
-  * top-1 / top-3 retrieval accuracy of the real pipeline (CLIP search + your reranker)
-  * top-1 accuracy with similarity only (no reranker), to see what the reranker adds
+  * top-1 / top-3 retrieval accuracy of the real pipeline (CLIP cosine similarity, no reranker)
   * the top-1 similarity and the gap to the 2nd result for every image, and how many
-    images fall into the high / medium / low confidence buckets used in main.py
+    images fall into the high / low / none confidence levels
   * benchmark labels that match no knowledge-base title (those can never be retrieved)
 
-Output: evaluation/results/retrieval_only_results.csv and retrieval_only_summary.json
+Output: results/retrieval_only_results.csv and retrieval_only_summary.json
 """
 import csv
 import json
@@ -26,17 +25,11 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from retrieval.retriever import CulturalRetriever  # noqa: E402
 
-try:  # use the same thresholds as the real pipeline
-    from main import (HIGH_CONFIDENCE_GAP, HIGH_CONFIDENCE_SIMILARITY,
-                      MEDIUM_CONFIDENCE_GAP, MEDIUM_CONFIDENCE_SIMILARITY)
-except Exception:  # importing main needs the LLaVA libraries; fall back to the values in main.py
-    HIGH_CONFIDENCE_SIMILARITY, MEDIUM_CONFIDENCE_SIMILARITY = 0.78, 0.66
-    HIGH_CONFIDENCE_GAP, MEDIUM_CONFIDENCE_GAP = 0.08, 0.04
+from retrieval.confidence import CONFIDENT_GAP, MIN_SIMILARITY, retrieval_confidence  # noqa: E402
 
 BENCHMARK = PROJECT_ROOT / "evaluation" / "benchmark.json"
 TEST_IMAGE_DIR = PROJECT_ROOT / "data" / "test_images"
-OUTPUT = PROJECT_ROOT / "evaluation" / "results"
-DEFAULT_QUESTION = "What cultural tradition, ritual, or symbolism is shown in this image?"
+OUTPUT = PROJECT_ROOT / "results"
 
 
 def tokens(text):
@@ -58,14 +51,6 @@ def names_match(a, b):
 
 def is_correct(title, names):
     return any(names_match(n, title) for n in names)
-
-
-def confidence_bucket(top_sim, gap):
-    if top_sim >= HIGH_CONFIDENCE_SIMILARITY and gap >= HIGH_CONFIDENCE_GAP:
-        return "high"
-    if top_sim >= MEDIUM_CONFIDENCE_SIMILARITY or gap >= MEDIUM_CONFIDENCE_GAP:
-        return "medium"
-    return "low"
 
 
 def load_samples():
@@ -96,29 +81,24 @@ def main():
     rows = []
     for i, s in enumerate(samples, 1):
         names = [s["expected_entity"]] + s.get("expected_aliases", [])
-        question = s.get("question") or DEFAULT_QUESTION
-        # top_k=1000 returns every candidate, already reranked: [0] is what the pipeline would pick
-        items = retriever.retrieve(question=question, image_path=str(TEST_IMAGE_DIR / s["image"]), top_k=1000)
+        items = retriever.retrieve(str(TEST_IMAGE_DIR / s["image"]), top_k=1000)
         row = {"image": s["image"], "expected_entity": s["expected_entity"]}
         if not items:
             row.update(error="no results")
             rows.append(row)
             continue
         sims = [float(x.get("similarity_score", 0.0) or 0.0) for x in items]
-        by_sim = max(items, key=lambda x: float(x.get("similarity_score", 0.0) or 0.0))
         top1 = items[0]
         sim1 = sims[0]
         gap = sim1 - (sims[1] if len(sims) > 1 else 0.0)
         row.update(
             top1_title=top1.get("title"), top1_similarity=round(sim1, 4),
-            top1_rerank=top1.get("rerank_score"), gap_to_2nd=round(gap, 4),
+            gap_to_2nd=round(gap, 4),
             top2_title=items[1].get("title") if len(items) > 1 else "",
             top3_titles=" | ".join(str(x.get("title")) for x in items[:3]),
             top1_correct=is_correct(top1.get("title"), names),
             top3_correct=any(is_correct(x.get("title"), names) for x in items[:3]),
-            similarity_only_title=by_sim.get("title"),
-            similarity_only_correct=is_correct(by_sim.get("title"), names),
-            confidence_bucket=confidence_bucket(sim1, gap), error="",
+            confidence=retrieval_confidence(items), error="",
         )
         rows.append(row)
         print(f"[{i}/{len(samples)}] {s['image']:<34} top1={row['top1_title']!s:<26} "
@@ -129,29 +109,25 @@ def main():
     correct = [r for r in done if r["top1_correct"]]
     wrong = [r for r in done if not r["top1_correct"]]
     buckets = {}
-    for b in ("high", "medium", "low"):
-        sub = [r for r in done if r["confidence_bucket"] == b]
+    for b in ("high", "low", "none"):
+        sub = [r for r in done if r["confidence"] == b]
         buckets[b] = {"images": len(sub), "top1_correct": sum(r["top1_correct"] for r in sub)}
     summary = {
         "images": len(samples), "evaluated": n,
         "top1_accuracy": f"{len(correct)}/{n}", "top3_accuracy": f"{sum(r['top3_correct'] for r in done)}/{n}",
-        "top1_accuracy_similarity_only_no_reranker": f"{sum(r['similarity_only_correct'] for r in done)}/{n}",
         "labels_with_no_kb_match": no_kb_match,
         "top1_similarity": {
             "min": min(r["top1_similarity"] for r in done), "median": statistics.median(r["top1_similarity"] for r in done),
             "max": max(r["top1_similarity"] for r in done)} if done else None,
         "median_top1_similarity_correct": statistics.median(r["top1_similarity"] for r in correct) if correct else None,
         "median_top1_similarity_wrong": statistics.median(r["top1_similarity"] for r in wrong) if wrong else None,
-        "confidence_thresholds_in_main_py": {
-            "high_similarity": HIGH_CONFIDENCE_SIMILARITY, "medium_similarity": MEDIUM_CONFIDENCE_SIMILARITY,
-            "high_gap": HIGH_CONFIDENCE_GAP, "medium_gap": MEDIUM_CONFIDENCE_GAP},
+        "confidence_thresholds": {"min_similarity": MIN_SIMILARITY, "confident_gap": CONFIDENT_GAP},
         "confidence_buckets": buckets,
         "wrong_images": [f"{r['image']} -> {r['top1_title']}" for r in wrong],
         "errors": [r["image"] for r in rows if r.get("error")],
     }
     fields = ["image", "expected_entity", "top1_title", "top1_correct", "top3_correct", "top1_similarity",
-              "gap_to_2nd", "top1_rerank", "top2_title", "top3_titles", "similarity_only_title",
-              "similarity_only_correct", "confidence_bucket", "error"]
+              "gap_to_2nd", "top2_title", "top3_titles", "confidence", "error"]
     with open(OUTPUT / "retrieval_only_results.csv", "w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()

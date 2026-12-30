@@ -71,26 +71,14 @@ MAX_NEW_TOKENS = 48
 TEMPERATURE = 0.1
 TOP_P = 0.9
 
-# Separate budgets for fair baseline vs RAG comparison.
-BASELINE_MAX_NEW_TOKENS = 24
-RAG_MAX_NEW_TOKENS = 48
-
 # =========================================================
 # RETRIEVAL CONFIG
 # =========================================================
 
-TOP_K_RETRIEVAL = 2
-SIMILARITY_THRESHOLD = 0.12
-RETRIEVAL_CANDIDATE_MULTIPLIER = 8
+TOP_K_RETRIEVAL = 3
 
-# Not used: retrieval is image-only (see retrieval/embedder.py).
-
-RETRIEVAL_TEXT_WEIGHT_DEFAULT = 0.98
-RETRIEVAL_IMAGE_WEIGHT_DEFAULT = 0.02
-
-# Keep prompts compact enough for a 7B model on T4.
-MAX_RETRIEVAL_CONTEXT_ITEMS = 2
-MAX_RETRIEVAL_CONTEXT_CHARS = 1600
+# Size limit of the reference notes (shared by up to 3 entries).
+MAX_RETRIEVAL_CONTEXT_CHARS = 1800
 
 # =========================================================
 # KNOWLEDGE BASE CONFIG

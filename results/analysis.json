@@ -1,0 +1,9 @@
+{
+  "images": 50,
+  "retrieval_only": 47,
+  "baseline": 7,
+  "rag": 24,
+  "rag_only": 18,
+  "baseline_only": 1,
+  "sign_test_p": 7.62939453125e-05
+}

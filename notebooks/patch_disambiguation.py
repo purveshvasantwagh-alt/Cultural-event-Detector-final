@@ -1,4 +1,3 @@
-# /content/drive/MyDrive/culture-aware-multimodal-rag/notebooks/patch_disambiguation.py
 
 from __future__ import annotations
 
@@ -10,7 +9,7 @@ from copy import deepcopy
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Tuple
 
-ROOT = Path("/content/drive/MyDrive/culture-aware-multimodal-rag")
+ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SRC = ROOT / "data" / "cultural_knowledge_sanitized.json"
 DEFAULT_DST = ROOT / "data" / "cultural_knowledge_sanitized.patched.json"
 DEFAULT_BACKUP = ROOT / "data" / "cultural_knowledge_sanitized.backup_before_targeted_patch.json"

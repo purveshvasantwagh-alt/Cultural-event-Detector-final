@@ -1,0 +1,43 @@
+{
+  "images": 50,
+  "evaluated": 50,
+  "top1_accuracy": "45/50",
+  "top3_accuracy": "49/50",
+  "top1_accuracy_similarity_only_no_reranker": "47/50",
+  "labels_with_no_kb_match": [],
+  "top1_similarity": {
+    "min": 0.271,
+    "median": 0.32125,
+    "max": 0.3696
+  },
+  "median_top1_similarity_correct": 0.3261,
+  "median_top1_similarity_wrong": 0.2947,
+  "confidence_thresholds_in_main_py": {
+    "high_similarity": 0.78,
+    "medium_similarity": 0.66,
+    "high_gap": 0.08,
+    "medium_gap": 0.04
+  },
+  "confidence_buckets": {
+    "high": {
+      "images": 0,
+      "top1_correct": 0
+    },
+    "medium": {
+      "images": 22,
+      "top1_correct": 22
+    },
+    "low": {
+      "images": 28,
+      "top1_correct": 23
+    }
+  },
+  "wrong_images": [
+    "african_tribal_mask.jpg -> Yoruba Festival",
+    "batik.jpg -> Sari",
+    "berber_carpet_weaving.jpg -> Maasai Beadwork",
+    "ramadan.jpg -> Whirling Dervishes",
+    "yoruba_festival_traditions.jpg -> Aso Oke"
+  ],
+  "errors": []
+}

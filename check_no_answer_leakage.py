@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-ROOT = Path("/content/drive/MyDrive/culture-aware-multimodal-rag")
+ROOT = Path(__file__).resolve().parents[0]
 FILES = [
     ROOT / "data" / "processed" / "metadata.json",
     ROOT / "data" / "processed" / "cultural_chunks.json",

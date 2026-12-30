@@ -1,0 +1,38 @@
+{
+  "images": 50,
+  "evaluated": 50,
+  "top1_accuracy": "47/50",
+  "top3_accuracy": "50/50",
+  "labels_with_no_kb_match": [],
+  "top1_similarity": {
+    "min": 0.2807,
+    "median": 0.32194999999999996,
+    "max": 0.386
+  },
+  "median_top1_similarity_correct": 0.3262,
+  "median_top1_similarity_wrong": 0.3154,
+  "confidence_thresholds": {
+    "min_similarity": 0.22,
+    "confident_gap": 0.02
+  },
+  "confidence_buckets": {
+    "high": {
+      "images": 39,
+      "top1_correct": 37
+    },
+    "low": {
+      "images": 11,
+      "top1_correct": 10
+    },
+    "none": {
+      "images": 0,
+      "top1_correct": 0
+    }
+  },
+  "wrong_images": [
+    "berber_carpet_weaving.jpg -> Andean Weaving",
+    "ramadan.jpg -> Whirling Dervishes",
+    "yoruba_festival_traditions.jpg -> Aso Oke"
+  ],
+  "errors": []
+}

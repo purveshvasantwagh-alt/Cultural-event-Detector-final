@@ -1,0 +1,38 @@
+{
+  "benchmark_samples": 50,
+  "completed_samples": 50,
+  "failed_samples": 0,
+  "metric_note": "Exact match to expected entity or approved aliases; this does not score all factual details.",
+  "baseline": {
+    "entity_accuracy": 0.14,
+    "macro_precision": 0.14,
+    "macro_recall": 0.14,
+    "macro_f1": 0.14
+  },
+  "rag": {
+    "entity_accuracy": 0.48,
+    "macro_precision": 0.48,
+    "macro_recall": 0.48,
+    "macro_f1": 0.48
+  },
+  "entity_correct_counts": {
+    "baseline": "7/50",
+    "rag": "24/50"
+  },
+  "rag_better_images": 18,
+  "tied_images": 31,
+  "baseline_better_images": 1,
+  "retrieval_top1_correct": "47/50",
+  "rag_minus_baseline_macro_f1": 0.34,
+  "settings": {
+    "model": "llava-hf/llava-1.5-7b-hf",
+    "four_bit": true,
+    "decoding": "greedy (do_sample=False)",
+    "baseline_max_new_tokens": 96,
+    "rag_max_new_tokens": 96,
+    "retrieval_top_k": 3,
+    "knowledge_base_file": "cultural_knowledge_sanitized.patched.json",
+    "gpu": "Tesla T4"
+  },
+  "failures": []
+}

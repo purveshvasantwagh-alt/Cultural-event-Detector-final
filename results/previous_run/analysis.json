@@ -1,0 +1,63 @@
+{
+  "images": 50,
+  "strict": {
+    "baseline": 9,
+    "rag": 14
+  },
+  "strict_paired": {
+    "rag_better": 8,
+    "baseline_better": 3,
+    "tied": 39,
+    "sign_test_p": 0.226562
+  },
+  "tolerant": {
+    "baseline": 9,
+    "rag": 30,
+    "rag_better": 22,
+    "baseline_better": 1,
+    "tied": 27,
+    "sign_test_p": 6e-06,
+    "threshold": 0.84
+  },
+  "retrieval_top1_correct": 45,
+  "rag_hits_with_wrong_retrieval": 0,
+  "by_confidence": {
+    "low": {
+      "images": 28,
+      "retrieval_ok": 23,
+      "rag_hits": 8,
+      "baseline_hits": 4
+    },
+    "medium": {
+      "images": 22,
+      "retrieval_ok": 22,
+      "rag_hits": 6,
+      "baseline_hits": 5
+    }
+  },
+  "rag_misses": {
+    "total": 36,
+    "retrieval_wrong": 5,
+    "retrieval_right": 31,
+    "right_retrieval_breakdown": {
+      "described the scene without naming the tradition": 14,
+      "right entity, spelling differs": 16,
+      "prompt text leaked into the answer": 1
+    }
+  },
+  "leaked_prompt_text_images": [
+    "candomble.jpg",
+    "ma.jpg",
+    "tibetan_monastery_rituals.jpg"
+  ],
+  "low_confidence_with_correct_retrieval": 23,
+  "reranker": {
+    "top1_with_reranker": 45,
+    "top1_similarity_only": 47,
+    "reranker_hurt": [
+      "african_tribal_mask.jpg",
+      "batik.jpg"
+    ],
+    "reranker_helped": []
+  }
+}

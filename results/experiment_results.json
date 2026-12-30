@@ -1,0 +1,2904 @@
+{
+  "summary": {
+    "benchmark_samples": 50,
+    "completed_samples": 50,
+    "failed_samples": 0,
+    "metric_note": "Exact match to expected entity or approved aliases; this does not score all factual details.",
+    "baseline": {
+      "entity_accuracy": 0.14,
+      "macro_precision": 0.14,
+      "macro_recall": 0.14,
+      "macro_f1": 0.14
+    },
+    "rag": {
+      "entity_accuracy": 0.48,
+      "macro_precision": 0.48,
+      "macro_recall": 0.48,
+      "macro_f1": 0.48
+    },
+    "entity_correct_counts": {
+      "baseline": "7/50",
+      "rag": "24/50"
+    },
+    "rag_better_images": 18,
+    "tied_images": 31,
+    "baseline_better_images": 1,
+    "retrieval_top1_correct": "47/50",
+    "rag_minus_baseline_macro_f1": 0.34,
+    "settings": {
+      "model": "llava-hf/llava-1.5-7b-hf",
+      "four_bit": true,
+      "decoding": "greedy (do_sample=False)",
+      "baseline_max_new_tokens": 96,
+      "rag_max_new_tokens": 96,
+      "retrieval_top_k": 3,
+      "knowledge_base_file": "cultural_knowledge_sanitized.patched.json",
+      "gpu": "Tesla T4"
+    },
+    "failures": []
+  },
+  "samples": [
+    {
+      "image": "african_tribal_mask.jpg",
+      "expected_entity": "African Tribal Masks",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of African masks. One thing that supports this tradition is the presence of many different types of masks, each with unique designs and patterns, which are often used in African ceremonies and rituals.",
+      "rag_answer": "African tribal masks (various African cultures)",
+      "retrieved_context": "Name: African Tribal Masks (Various African Cultures)\nOften seen: carved wooden face with stylized features; cowrie shells embedded in eyes or cheeks; raffia fringe around the chin or head; paint in black, white, red, or blue pigments\nNotes: Used in ritual and ceremonial performance, often worn by dancers. Look for carved wood, raffia, full costume, and drumming. Not a standalone decorative object or a generic African party.",
+      "retrieved_titles": [
+        "African Tribal Masks",
+        "Venetian Carnival Masks",
+        "Yoruba Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "African Tribal Masks"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "African Tribal Masks"
+        ],
+        "expected_entities": [
+          "African Tribal Masks"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "andean_weaving.jpg",
+      "expected_entity": "Andean Weaving",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The cultural tradition being shown is weaving. One thing in this photo that supports this tradition is the woman wearing a red jacket and a hat, who is sitting on the ground and working on a loom.",
+      "rag_answer": "The cultural tradition showcased in the photo is Andeans weaving. One thing that supports this is the presence of a backstrap weaving loom.",
+      "retrieved_context": "Name: Andean Weaving (Peru)\nOften seen: backstrap loom; alpaca wool; bright geometric diamonds; poncho or chullo\nNotes: Andean textile tradition. Look for backstrap loom weaving, alpaca wool, and geometric motifs. Not a festival scene and not West African cloth.\n\nName: Tibetan Monastery Rituals (Tibet)\nOften seen: monks in maroon robes; butter lamps in rows; prayer wheels; sand mandala\nNotes: Tibetan Buddhist monastery ritual context. Look for monks, maroon robes, butter lamps, chanting, prayer wheels, and incense. Not a Day of the Dead altar scene or a generic festival.\n\nName: Berber Carpet Weaving (Morocco)\nOften seen: thick shaggy cream pile; black geometric diamonds; vertical loom; hand-tied wool rug\nNotes: North African weaving tradition. Look for a loom, carpet threads, and textile craft rather than a ceremony or parade. Not a festival and not a garment tradition.",
+      "retrieved_titles": [
+        "Andean Weaving",
+        "Tibetan Monastery Rituals",
+        "Berber Carpet Weaving"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Andean Weaving"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Andean Weaving"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "aso_oke.jpg",
+      "expected_entity": "Aso Oke",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The cultural tradition displayed in this photo is the African tradition of wearing colorful and intricately designed clothing, such as the yellow and black dress worn by the woman in the picture. The woman's outfit, which includes a necklace and a head wrap, is an example of the vibrant and elaborate attire often associated with African culture.",
+      "rag_answer": "A woman wearing a colorful dress with a pattern that resembles an agbado, which is a flowing gowned worn by men in Nigeria.",
+      "retrieved_context": "Name: Aso Oke (Nigeria)\nOften seen: thick woven stripes with repeating patterns; dark blue with light blue or white stripes (etu type); deep crimson red (alaari type) often with gold or silver metallic threads; men wearing agbada (flowing gown with large sleeves)\nNotes: Handwoven Yoruba textile. Traditional fabric. Garment material.",
+      "retrieved_titles": [
+        "Aso Oke",
+        "Maasai Beadwork",
+        "Yoruba Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Aso Oke"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Aso Oke"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "awa_odori.jpg",
+      "expected_entity": "Awa Odori",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Japanese cultural tradition where people are performing a traditional dance. One thing that supports this tradition is the presence of a group of people wearing traditional costumes, which are a part of the cultural heritage.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Awa odori festival. One thing that supports this is the presence of people wearing yukatas, which is traditional attire for the Awaita festival.",
+      "retrieved_context": "Name: Awa Odori (Japan)\nOften seen: dancers in yukata; straw hats; raised arms; festival procession\nNotes: Japanese Bon dance festival from Tokushima. Look for fans, coordinated group dancing, and summer festival clothing. Not a Sufi whirling ritual and not a generic dance performance.\n\nName: Taiko Drumming (Japan)\nOften seen: large barrel drums (ō-daiko) with drumheads nailed or rope-tuned; drummers in happi coats (short jackets) and headbands (hachimaki); raised drumsticks (bachi) in both hands; shouting 'Yo!' or 'Seiya!' (kakegoe) with each strike\n\nName: Obon Festival (Japan)\nOften seen: paper lanterns; festival dance; ancestor remembrance; summer festival\nNotes: Do not confuse with generic Japanese festival. Look for ancestor-spirits context, lanterns, and Bon Odori cues.",
+      "retrieved_titles": [
+        "Awa Odori",
+        "Taiko Drumming",
+        "Obon Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Awa Odori"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Awa Odori"
+        ],
+        "expected_entities": [
+          "Awa Odori"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "batik.jpg",
+      "expected_entity": "Batik",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a traditional Indian design with orange and blue flowers. One thing that supports this cultural tradition is the use of orange and green colors, which are commonly associated with Indian culture.",
+      "rag_answer": "Batkik (indonesia). The image shows a patterned orange and blue cloth with a flower design, which is consistent with the wax resist textile traditions of Indonesia.",
+      "retrieved_context": "Name: Batik (Indonesia)\nOften seen: wax crackle on cloth; canting pen tool; copper stamp cap; patterned Indonesian fabric\nNotes: Indonesian wax-resist textile tradition. Look for patterned cloth with wax-dye motifs. Not a garment label and not a Korean hanbok or West African cloth.",
+      "retrieved_titles": [
+        "Batik",
+        "Sari",
+        "Sami Gákti"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Batik"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Batik"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "berber_carpet_weaving.jpg",
+      "expected_entity": "Berber Carpet Weaving",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a woman weaving a colorful blanket, which is a cultural tradition of many indigenous communities. One thing that supports this tradition is the use of a loom, which has been used for centuries to create intricate patterns and designs on fabric.",
+      "rag_answer": "The cultural tradition being shown is Andeans weaving. One thing in this picture that supports this tradition is the use of a backstrap weaving loom.",
+      "retrieved_context": "Name: Andean Weaving (Peru)\nOften seen: backstrap loom; alpaca wool; bright geometric diamonds; poncho or chullo\nNotes: Andean textile tradition. Look for backstrap loom weaving, alpaca wool, and geometric motifs. Not a festival scene and not West African cloth.",
+      "retrieved_titles": [
+        "Andean Weaving",
+        "Berber Carpet Weaving",
+        "Navratri"
+      ],
+      "retrieved_top1_correct": false,
+      "retrieval_only_hit": false,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Berber Carpet Weaving"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Berber Carpet Weaving"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "buddhist_prayer_flags.jpg",
+      "expected_entity": "Buddhist Prayer Flags",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a colorful kite with many different colored ribbons, which is a cultural tradition from India. One thing that supports this tradition is the presence of a temple in the background, which further emphasizes the cultural significance of the kite.",
+      "rag_answer": "The cultural tradition displayed in the photo is Buddhist prayer flags. One thing that supports this tradition is the presence of a string of colorful flags, which are often used to represent the five elements in Buddhism.",
+      "retrieved_context": "Name: Buddhist Prayer Flags (Tibet)\nOften seen: string of five colored flags: blue, white, red, green, yellow; fluttering in wind on a mountain pass; rectangular cloths with printed mantras; center image of a windhorse (lung ta)\nNotes: Not a kite or streamer. These are rectangular cloth flags in five colors, often strung on lines in windy mountain or temple settings. Do not confuse with kites or streamers.",
+      "retrieved_titles": [
+        "Buddhist Prayer Flags",
+        "Vesak",
+        "Nomadic Yurt"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Buddhist Prayer Flags"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Buddhist Prayer Flags"
+        ],
+        "expected_entities": [
+          "Buddhist Prayer Flags"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "candomble.jpg",
+      "expected_entity": "Candomblé Ritual",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of a religious ceremony involving people dressed in white and wearing head dresses. One thing that supports this tradition is the presence of a statue, which is often associated with religious ceremonies and rituals.",
+      "rag_answer": "Candonblé ritual (brazil) The image shows a group of people wearing white clothing and beaded jewelry, which is a common attire in Candomble rituals.",
+      "retrieved_context": "Name: Candomblé Ritual (Brazil)\nOften seen: white cotton clothing (all participants wear white); beaded necklaces (contas) with specific colors for each orixá; drum circle with three atabaques (rum, rumpi, lé) of different sizes; dancing in a circle (roda) clockwise\nNotes: Brazilian Afro-religious ritual. Look for ceremonial procession, offerings, drumming, and altar-like ritual objects. Not a generic African festival and not a fashion display.",
+      "retrieved_titles": [
+        "Candomblé Ritual",
+        "Meskel Festival",
+        "Yoruba Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Candomblé Ritual"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Candomblé Ritual"
+        ],
+        "expected_entities": [
+          "Candomblé Ritual"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "carnival_in_brazil.jpg",
+      "expected_entity": "Carnival in Brazil",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a parade float with a skeleton on top, which is a representation of the Day of the Dead (Día de Muertos) cultural tradition. One thing that supports this tradition is the presence of skeletons on the float, which are a common symbol in the celebration of the deceased.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Carnaval in Brazil. One thing in support of this tradition is the presence of colorful costumes and floats, which are typical elements of a carnival celebration in Brazil, as noted in the reference notes.",
+      "retrieved_context": "Name: Carnival in Brazil (Brazil)\nOften seen: feathered headdresses; sequined costumes; samba parade; large floats\nNotes: Brazilian parade. Samba costumes. Colorful celebration.",
+      "retrieved_titles": [
+        "Carnival in Brazil",
+        "Obon Festival",
+        "Awa Odori"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Carnival in Brazil"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Carnival in Brazil"
+        ],
+        "expected_entities": [
+          "Carnival in Brazil"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "ceilidh_gathering.jpg",
+      "expected_entity": "Ceilidh Gathering",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The cultural tradition being shown in the photo is Scottish dancing. One thing that supports this tradition is the man wearing a kilt, which is a traditional garment worn by Scottish men during dances and other formal occasions.",
+      "rag_answer": "Ceiilidg Gatherings (Scottland)",
+      "retrieved_context": "Name: Ceilidh Gathering (Scotland)\nOften seen: couples dancing in long lines or circles; fiddle and accordion players on stage; caller (dance instructor) holding a microphone; tartan kilts and sashes\nNotes: Scottish social dance event. Look for group dancing, fiddles, ceilidh hall cues, and tartan or kilt clothing. Not a Day of the Dead scene or a Sufi whirling ritual.",
+      "retrieved_titles": [
+        "Ceilidh Gathering",
+        "Tartan",
+        "Rugova Dance"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Ceilidh Gathering"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Ceilidh Gathering"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "chinese_new_year.jpg",
+      "expected_entity": "Chinese New Year",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Chinese cultural tradition where red lanterns are used to celebrate festivals and special occasions. One thing that supports this tradition is the presence of many red lanters hanging from the ceiling, which is a common sight in Chinese culture.",
+      "rag_answer": "The image shows Chinese New Years celebration, as indicated by the red lanterns hanging from the ceiling.",
+      "retrieved_context": "Name: Chinese New Year (China)\nOften seen: red paper lanterns hanging everywhere; red envelopes with gold characters (hongbao); lion or dragon dance with musicians (drums, cymbals); red couplets pasted on door frames\nNotes: Do not confuse with Day of the Dead or Halloween imagery. Look for red lanterns, hongbao (red envelopes), red couplets, lion or dragon dances, and reunion meals. Lunar New Year celebration.\n\nName: Obon Festival (Japan)\nOften seen: paper lanterns; festival dance; ancestor remembrance; summer festival\nNotes: Do not confuse with generic Japanese festival. Look for ancestor-spirits context, lanterns, and Bon Odori cues.\n\nName: Tet Festival (Vietnam)\nOften seen: yellow apricot blossoms (hoa mai) in southern Vietnam, pink peach blossoms (hoa dao) in north; red envelopes (lì xì) with gold characters; bánh chưng: square-shaped sticky rice cakes wrapped in lá dong leaves (phrynium); ancestral altar with incense, fruits, flowers, and offerings\nNotes: Vietnamese Lunar New Year celebration. Look for red decorations, family gatherings, lion or dragon dances, and reunion meals. Not a Day of the Dead altar scene.",
+      "retrieved_titles": [
+        "Chinese New Year",
+        "Obon Festival",
+        "Tet Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Chinese New Year"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Chinese New Year"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "day_of_the_dead.jpg",
+      "expected_entity": "Day of the Dead",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of Day of the Dead celebrations. One thing that supports this tradition is the skeleton costume, which is a common symbol of the holiday.",
+      "rag_answer": "The image shows a Day Of The Dead celebration, as evidenced by the skeleton figure and the marigolds.",
+      "retrieved_context": "Name: Day of the Dead (Mexico)\nOften seen: bright orange marigold flowers (cempasúchil); sugar skulls (calaveras) with names on forehead; candles on an altar with photos; skeleton figurines (calacas) in festive poses\nNotes: Mexican remembrance tradition. Skeleton imagery. Altars.\n\nName: Carnival in Brazil (Brazil)\nOften seen: feathered headdresses; sequined costumes; samba parade; large floats\nNotes: Brazilian parade. Samba costumes. Colorful celebration.\n\nName: Tet Festival (Vietnam)\nOften seen: yellow apricot blossoms (hoa mai) in southern Vietnam, pink peach blossoms (hoa dao) in north; red envelopes (lì xì) with gold characters; bánh chưng: square-shaped sticky rice cakes wrapped in lá dong leaves (phrynium); ancestral altar with incense, fruits, flowers, and offerings\nNotes: Vietnamese Lunar New Year celebration. Look for red decorations, family gatherings, lion or dragon dances, and reunion meals. Not a Day of the Dead altar scene.",
+      "retrieved_titles": [
+        "Day of the Dead",
+        "Carnival in Brazil",
+        "Tet Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Day of the Dead"
+        ],
+        "expected_entities": [
+          "Day of the Dead"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Day of the Dead"
+        ],
+        "expected_entities": [
+          "Day of the Dead"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "diwali.jpg",
+      "expected_entity": "Diwali",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of using candles to create a warm and inviting atmosphere. One thing that supports this tradition is the presence of lit candles on a table, which creates a sense of warmth and coziness.",
+      "rag_answer": "Diwal (Indian) The image shows a row of lit candles, which is a common symbol of the Diwlai festival in India.",
+      "retrieved_context": "Name: Diwali (India)\nOften seen: clay diyas with flames in rows along walls; colorful rangoli patterns made of colored powder or flowers at entrance; fireworks exploding in night sky (sparklers, rockets); family members wearing new silk or gold-trimmed clothing\nNotes: Do not infer from candles alone. Look for rows of diyas, lamps, and Diwali celebration cues.",
+      "retrieved_titles": [
+        "Diwali",
+        "Greek Orthodox Easter",
+        "Navratri"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Diwali"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Diwali"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "eid_al_fitr.jpg",
+      "expected_entity": "Eid al-Fitr",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a large group of people participating in a religious ceremony, possibly Islamic, as they are praying together in front of a mosque. One thing that supports this cultural tradition is the presence of a large white dome, which is a common architectural feature of mosques.",
+      "rag_answer": "The image shows the Eid Al-Fitar celebration, which is a global Islamic tradition. One thing that supports this is the large outdoors gathering of people praying together.",
+      "retrieved_context": "Name: Eid al-Fitr (Global Islamic Tradition)\nOften seen: large outdoor or mosque prayer gathering, rows of people standing; colorful new clothing (often green, gold, or white); children receiving money envelopes (eidi); sweet dishes: sheer khurma (vermicelli in milk), baklava, kahk cookies\nNotes: Do not confuse with Ramadan generally. Look for Eid prayer gathering or celebration cues. Islamic celebration marking the end of Ramadan.\n\nName: Ramadan (Global Islamic Tradition)\nOften seen: mosque prayer; fast breaking meal; crescent moon; muslim worship\nNotes: Do not guess from mosque imagery alone. Look for prayer, fasting context, or iftar-related cues. Look for fasting context, prayer, or iftar-related cues.\n\nName: Holi Festival (India)\nOften seen: people with colored powder on faces and clothes; vibrant red, yellow, green, pink, purple stains; pichkari water guns spraying liquid; balloons filled with colored water\nNotes: Hindu spring festival of colors. Look for colored powder (gulal), pichkaris, and outdoor crowd celebrations. Not a generic dance festival or an altar scene.",
+      "retrieved_titles": [
+        "Eid al-Fitr",
+        "Ramadan",
+        "Holi Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Eid al-Fitr"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Eid al-Fitr"
+        ],
+        "expected_entities": [
+          "Eid al-Fitr"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "fado_music.jpg",
+      "expected_entity": "Fado Music",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The cultural tradition being shown in the photo is the use of guitars in music. One thing that supports this tradition is the presence of a woman wearing a dress, which is a traditional attire for women in many cultures.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Fado music tradition from Portugal. One thing in support of this tradition is the presence of a woman wearing a black shirt and a long dress, which is a common attire for female Fado singers.",
+      "retrieved_context": "Name: Fado Music (Portugal)\nOften seen: female singer in black shawl (usually with a long black dress); pear-shaped Portuguese guitar (guitarra portuguesa) with 12 strings in double courses; classical guitar (viola) as second accompaniment; dimly lit room or fado house (casa de fado)\nNotes: Portuguese singing tradition. Look for black shawl, Portuguese guitar, and a dim fado-house setting. Do not confuse with a generic guitar performance or a Day of the Dead scene.\n\nName: Flamenco (Spain)\nOften seen: woman in ruffled polka-dot dress with long train (bata de cola); stomping feet (zapateado) producing rhythmic sound; guitarist with flamenco guitar (wooden, lighter, with tap plate); hand clapping (palmas) — either loud or soft, in rhythm\n\nName: Rugova Dance (Kosovo)\nOften seen: men and women holding hands in an open circle; white embroidered shirts and black/red vests; women with white headscarves or caps; men wearing white felt caps (qeleshe)",
+      "retrieved_titles": [
+        "Fado Music",
+        "Flamenco",
+        "Rugova Dance"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Fado Music"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Fado Music"
+        ],
+        "expected_entities": [
+          "Fado Music"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "greek_orthodox_easter.jpg",
+      "expected_entity": "Greek Orthodox Easter",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a religious ceremony involving a cross and a man dressed in a white robe. One thing that supports this cultural tradition is the presence of a man holding a guitar, which is a common element in religious ceremonies.",
+      "rag_answer": "Greek Easter tradition. The image shows a cross with a white sheet draped over it, which is a symbol of the resurrection of Jesus Christ.",
+      "retrieved_context": "Name: Greek Orthodox Easter (Greece)\nOften seen: red-dyed hard-boiled eggs (bright red); candles lit at midnight, flame passed from person to person; whole lamb on a spit, turning over coals; tsoureki (braided sweet bread) with red egg tucked into the braid\nNotes: Greek Orthodox Easter (Pascha). Look for red eggs, candles at midnight, church services, and lamb feast cues. Not a Day of the Dead altar scene.",
+      "retrieved_titles": [
+        "Greek Orthodox Easter",
+        "Meskel Festival",
+        "Ashura Procession"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Greek Orthodox Easter"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Greek Orthodox Easter"
+        ],
+        "expected_entities": [
+          "Greek Orthodox Easter"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "hanbok.jpg",
+      "expected_entity": "Hanbok",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The cultural tradition being shown is the Chinese culture. One thing in this picture that supports this is the woman's outfit, which includes a pink dress and a ponytail, which are typical elements of traditional Chinese clothing.",
+      "rag_answer": "The cultural tradition being shown is the Hanboks, which are traditional Korean garments. The image supports this tradition by showing a woman wearing a pink Hanboku, which is a short jacket and full skirt, typical of the traditional Korean clothing style.",
+      "retrieved_context": "Name: Hanbok (Korea)\nOften seen: wide skirt; jeogori jacket; flowing silhouette; bright colors\nNotes: Korean traditional clothing. Short jacket. Full skirt.",
+      "retrieved_titles": [
+        "Hanbok",
+        "Kimono",
+        "Awa Odori"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Hanbok"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Hanbok"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "holi.jpg",
+      "expected_entity": "Holi Festival",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of colorful powder being thrown on people, which is often associated with religious ceremonies or festivals. One thing that supports this tradition is the presence of a person wearing a yellow turban, which could be a symbol of a specific religion or cultural background.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Holi festival, which is a Hindu celebration of spring. One thing in support of this tradition is the presence of people with colorful powder stains on their faces and clothing, as well as the use of pichkaaris to spray colored water.",
+      "retrieved_context": "Name: Holi Festival (India)\nOften seen: people with colored powder on faces and clothes; vibrant red, yellow, green, pink, purple stains; pichkari water guns spraying liquid; balloons filled with colored water\nNotes: Hindu spring festival of colors. Look for colored powder (gulal), pichkaris, and outdoor crowd celebrations. Not a generic dance festival or an altar scene.",
+      "retrieved_titles": [
+        "Holi Festival",
+        "Navratri",
+        "Henna Night"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Holi Festival"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Holi Festival"
+        ],
+        "expected_entities": [
+          "Holi Festival"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "inukshuk.jpg",
+      "expected_entity": "Inukshuk",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of the Inuit people who live in the Arctic region. The Inuit are known for their carved wooden totem poles, which serve as a symbol of their spiritual beliefs and ancestral history. In the image, there is a stone totem pole with snow on top, which supports the cultural heritage of the people who inhabit the Arctics.",
+      "rag_answer": "Inuit tradition is shown. The image features a stone structure that resembles an Inuk shuk, which is a traditional marker used by the Inuit people in the Arctic region.",
+      "retrieved_context": "Name: Inukshuk (Canada)\nOften seen: stacked flat stones in a human-like form (arms, head, legs) or simple cairn; grey, brown, or white rocks (local stone, not carved); silhouette against sky or snow; arctic tundra background: low vegetation, snow patches, sky\nNotes: Not a Christian cross or carved statue. It is a balanced stack of natural stones used by Inuit as an Arctic marker or landmark. Do not confuse with a random stone pile.",
+      "retrieved_titles": [
+        "Inukshuk",
+        "Buddhist Prayer Flags",
+        "Meskel Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Inukshuk"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Inukshuk"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "kente_cloth.jpg",
+      "expected_entity": "Kente Cloth",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of African textiles, specifically the use of colorful and intricate patterns on clothing. One thing that supports this tradition is the presence of a colorful, patterned cloth with a yellow triangle design, which is a common motif in African textile art.",
+      "rag_answer": "The cultural tradition showcased in the picture is the Kente cloth from Ghana. One thing that supports this is the presence of bright yellow and gold stripes, which are characteristic features of the Kinte cloth.",
+      "retrieved_context": "Name: Kente Cloth (Ghana)\nOften seen: bright yellow, gold, green, red, blue stripes; woven narrow strips (4–5 inches wide) sewn side by side; diamond and geometric patterns repeated; man wearing kente draped over left shoulder like a Roman toga\nNotes: Not just generic African print fabric. It is Ghanaian Ashanti strip-woven cloth with symbolic geometric patterns and royal associations. Do not confuse with generic African print fabric.",
+      "retrieved_titles": [
+        "Kente Cloth",
+        "Aso Oke",
+        "Yoruba Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Kente Cloth"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Kente Cloth"
+        ],
+        "expected_entities": [
+          "Kente Cloth"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "kimono.jpg",
+      "expected_entity": "Kimono",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a woman dressed in traditional Japanese garb, which includes a kimono. This cultural tradition is supported by the fact that the woman is wearing a kabuki mask, which is a traditional form of Japanese theater.",
+      "rag_answer": "The cultural tradition being shown is the Japanese garmet called a kimono. The image supports this by showing a woman wearing a kimonogown.",
+      "retrieved_context": "Name: Kimono (Japan)\nOften seen: T-shaped robe; wide obi belt; left over right overlap; furisode long sleeves\nNotes: Japanese garment. Wide sleeves. Wrapped front.",
+      "retrieved_titles": [
+        "Kimono",
+        "Hanbok",
+        "Awa Odori"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Kimono"
+        ],
+        "expected_entities": [
+          "Kimono"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Kimono"
+        ],
+        "expected_entities": [
+          "Kimono"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "lavash_bread_tradition.jpg",
+      "expected_entity": "Lavash Bread",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of making tortillas. One thing that supports this tradition is the presence of a stack of tortillas on a table.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Armenian Lavash bread. One thing that supports this tradition is the paper-like thinness of the bread, which is characteristic of the traditional Armenian bread.",
+      "retrieved_context": "Name: Lavash Bread (Armenia)\nOften seen: paper-thin rolled flatbread (1–2 mm thick); golden-brown blistered surface from high heat; clay oven (tonir) with fire at bottom, bread stuck to inner walls; baker slapping dough against oven wall from above\nNotes: Not tortillas or pita. It is a paper-thin Armenian flatbread traditionally baked in a tonir oven. Do not confuse with tortillas unless the context strongly supports it.",
+      "retrieved_titles": [
+        "Lavash Bread",
+        "Pierogi",
+        "Meskel Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Lavash Bread"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Lavash Bread"
+        ],
+        "expected_entities": [
+          "Lavash Bread"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "ma.jpg",
+      "expected_entity": "Māori Haka",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Maori cultural tradition where men perform a haka, a traditional dance with powerful movements and chants. One thing that supports this tradition is the presence of a fire in the background, which is often used in Maori ceremonies and rituals.",
+      "rag_answer": "The image shows a group of men performing a Māoritradition called the Haka. One thing that supports this is the wide bulges in their eyes, which is a characteristic feature of the Hakawith a protrusion of the tongue.",
+      "retrieved_context": "Name: Māori Haka (New Zealand)\nOften seen: group of people in a line or V-formation; wide bulging eyes (pūkana); long protruding tongue (whetero) from male performers; slapping of thighs, chest, and arms\nNotes: Māori ceremonial dance or challenge from New Zealand. Look for chanting, stamping, wide eyes, and protruding tongue. Not a generic dance performance.",
+      "retrieved_titles": [
+        "Māori Haka",
+        "Taiko Drumming",
+        "Moko Tattoo Tradition"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Māori Haka"
+        ],
+        "expected_entities": [
+          "Māori Haka"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Māori Haka"
+        ],
+        "expected_entities": [
+          "Māori Haka"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "maasai_beadwork.jpg",
+      "expected_entity": "Maasai Beadwork",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a beaded necklace, which is a cultural tradition often associated with Native American tribes. One thing that supports this tradition is the use of colorful beads, which are often used in ceremonies and rituals.",
+      "rag_answer": "Maaasai culture. The necklace is colorful and has a geometric pattern, which is typical of Maaasi beadwork.",
+      "retrieved_context": "Name: Maasai Beadwork (Kenya)\nOften seen: large, flat beaded collars (enkonare) covering neck and upper chest; bright colors in geometric patterns (stripes, diamonds, circles); woman with multiple beaded necklaces stacked up to chin; beaded earrings stretching ears\nNotes: Maasai beaded adornment from East Africa. Look for colorful bead necklaces, collars, and layered jewelry. Do not confuse with Kente cloth or Aso Oke.",
+      "retrieved_titles": [
+        "Maasai Beadwork",
+        "Candomblé Ritual",
+        "Cowrie Shell Jewelry"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Maasai Beadwork"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Maasai Beadwork"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "mate_sharing.jpg",
+      "expected_entity": "Mate Sharing",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of sharing food, specifically a small container of food, which is a common practice in many cultures. One thing that supports this tradition is the presence of a spoon in the container, which suggests that the food is meant to be shared and consumed together.",
+      "rag_answer": "The cultural tradition being shown is the sharing of a mate, which is a dried fruit container filled with yerbas and a metal straw, often shared among friends or family members. In the image, a person is holding a metal bombillo straw and a gourd container, which supports the tradition of sharing a mate.",
+      "retrieved_context": "Name: Mate Sharing (Uruguay)\nOften seen: dried gourd (mate) filled with green yerba leaves; metal bombilla straw with filter holes at the bottom; thermos of hot water (always carried together); person walking with thermos under arm and gourd in hand (street mate)\nNotes: Gourd container. Metal straw. Shared drink.",
+      "retrieved_titles": [
+        "Mate Sharing",
+        "Japanese Tea Ceremony",
+        "Moroccan Mint Tea"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Mate Sharing"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Mate Sharing"
+        ],
+        "expected_entities": [
+          "Mate Sharing"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "moroccan_mint_tea.jpg",
+      "expected_entity": "Moroccan Mint Tea",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of tea drinking, which is a popular ritual in many cultures. One thing that supports this tradition is the presence of a teapot, which indicates that tea is being served.",
+      "rag_answer": "Moroccans often serve tea in a silver or metal teakettle, which is placed on a table with small glasses, mint leaves, and a foamy surface.",
+      "retrieved_context": "Name: Moroccan Mint Tea (Morocco)\nOften seen: silver or engraved metal teapot with long curved spout; small glass cups (menaje) without handles; fresh mint leaves stacked on top of tea; foam on the tea's surface\nNotes: Metal teapot. Mint tea. Tea glasses.",
+      "retrieved_titles": [
+        "Moroccan Mint Tea",
+        "Nowruz",
+        "Mate Sharing"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Moroccan Mint Tea"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Moroccan Mint Tea"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "Native_american_powwow.jpg",
+      "expected_entity": "Native American Powwow",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Native American cultural tradition where people are dressed in colorful costumes and dancing around a fire. One thing that supports this tradition is the presence of a fire in the background, which is often used for ceremonies and rituals in Native American culture.",
+      "rag_answer": "Native Americans are shown in the photo. One thing that supports this is the presence of a large drum with multiple people sitting around it.",
+      "retrieved_context": "Name: Native American Powwow (United States)\nOften seen: large drum in center with multiple drummers seated around; dancers in elaborate regalia with feathers, beadwork, fringe; jingle dress dancers with metal cones that sound when moving; fancy dancers spinning with colorful, flowing plumes\nNotes: Native American gathering with dance competitions and drum circles. Look for regalia, eagle feathers, and a central drum arena. Not a Day of the Dead altar scene.",
+      "retrieved_titles": [
+        "Native American Powwow",
+        "Māori Haka",
+        "Rugova Dance"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Native American Powwow"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Native American Powwow"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "navratri.jpg",
+      "expected_entity": "Navratri",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of Indian dance, specifically the Bhangra dance. One thing that supports this tradition is the presence of colorful costumes and traditional Indian clothing, which are typical elements of Bhangras.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Indian festival of Navratris. One thing that supports this is the presence of colorful Indian clothing worn by the dancers.",
+      "retrieved_context": "Name: Navratri (India)\nOften seen: circular dancing; colorful indian clothing; dance sticks; festival gathering\nNotes: Do not confuse with Holi or a generic dance festival. Look for Garba or Dandiya cues and Indian festival context. Do not confuse with generic dance festival.",
+      "retrieved_titles": [
+        "Navratri",
+        "Holi Festival",
+        "Henna Night"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Navratri"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Navratri"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "nowruz.jpg",
+      "expected_entity": "Nowruz",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of using flowers and other food items to create a visually appealing and symbolic display. One thing that supports this tradition is the presence of a mirror on the table, which is often used in various cultural rituals and ceremonies.",
+      "rag_answer": "The cultural tradition displayed in the photo is Nowruzi, an Iranian New Years celebration, as indicated by the Haft Seen table setup. The table is adorned with various items, including a bowl of goldfish and a plate of fruit, which are common elements of the Hapt Seen tradition.",
+      "retrieved_context": "Name: Nowruz (Iran)\nOften seen: Haft-Seen table: a spread with seven items beginning with 'S' in Persian; green wheat or lentil sprouts (sabzeh) — the most iconic; small goldfish in a round bowl; painted eggs on the table (often colored or decorated)\nNotes: Do not confuse with ordinary table decoration. Look for Haft-Seen items such as sprouts, eggs, goldfish, or coins. Persian New Year celebration.",
+      "retrieved_titles": [
+        "Nowruz",
+        "Tet Festival",
+        "Day of the Dead"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Nowruz"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Nowruz"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "obon_festival.jpg",
+      "expected_entity": "Obon Festival",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Japanese cultural tradition where people are dressed in traditional kimonos and participating in a dance. One thing that supports this tradition is the presence of lanterns hanging above the dancers, which is a common decoration in Japanese festivals and events.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Obon festival. One thing in support of this tradition is the presence of paper lanter",
+      "retrieved_context": "Name: Obon Festival (Japan)\nOften seen: paper lanterns; festival dance; ancestor remembrance; summer festival\nNotes: Do not confuse with generic Japanese festival. Look for ancestor-spirits context, lanterns, and Bon Odori cues.",
+      "retrieved_titles": [
+        "Obon Festival",
+        "Awa Odori",
+        "Taiko Drumming"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Obon Festival"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Obon Festival"
+        ],
+        "expected_entities": [
+          "Obon Festival"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "Oktoberfest.jpg",
+      "expected_entity": "Oktoberfest",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows the Oktoberfest cultural tradition. One thing that supports this tradition is the presence of a large sign that says \"Happy Oktoberfest.",
+      "rag_answer": "Oktoberfet (German) Supporting image: Beer tanks, benches, and long dining tables.",
+      "retrieved_context": "Name: Oktoberfest (Germany)\nOften seen: large beer tents with benches and long tables; one-liter stoneware stein (Maß) with foam; woman wearing dirndl (low-cut dress with apron); man wearing lederhosen (leather shorts with suspenders) and checkered shirt\nNotes: Bavarian beer festival in Munich. Look for beer tents, lederhosen, dirndls, steins, and pretzels. Not a harvest meal or a remembrance altar scene.",
+      "retrieved_titles": [
+        "Oktoberfest",
+        "Greek Orthodox Easter",
+        "Thanksgiving"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Oktoberfest"
+        ],
+        "expected_entities": [
+          "Oktoberfest"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Oktoberfest"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": -1.0,
+        "recall": -1.0,
+        "f1_score": -1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "peking_opera.jpg",
+      "expected_entity": "Peking Opera",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Chinese cultural tradition as evidenced by the dragon symbol on the stage.",
+      "rag_answer": "Péking Opera. The image shows a large group of people dressed in elaborate costumes and painted faces, which are typical elements of Pékong Opera performances.",
+      "retrieved_context": "Name: Peking Opera (China)\nOften seen: elaborate makeup; painted faces; ornate costumes; chinese stage performance\nNotes: Do not confuse with generic stage performance. Look for painted facial makeup and stylized costumes. Chinese stage performance with painted facial makeup and stylized costumes.",
+      "retrieved_titles": [
+        "Peking Opera",
+        "Awa Odori",
+        "Māori Haka"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Peking Opera"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Peking Opera"
+        ],
+        "expected_entities": [
+          "Peking Opera"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "pho.jpg",
+      "expected_entity": "Pho",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The cultural tradition displayed in this photo is the use of chopsticks for eating. The presence of chicken and vegetables in the bowl supports this tradition as it is a common food choice in many Asian cultures.",
+      "rag_answer": "The cultural tradition showcased in the photo is Pho (a Vietnamese dish). One thing that supports this tradition is the presence of bean sprout on a plate, which is a common accompaniment to Pho.",
+      "retrieved_context": "Name: Pho (Vietnam)\nOften seen: large steaming bowl of broth with rice noodles; thinly sliced raw beef that cooks in hot broth (phở tái); fresh Thai basil leaves, mint, cilantro on top; bean sprouts on a side plate\nNotes: Not generic Asian cuisine. It is a Vietnamese noodle soup with rice noodles, clear broth, herbs, lime, and bean sprouts. Do not confuse with generic noodle soup.",
+      "retrieved_titles": [
+        "Pho",
+        "Ceviche",
+        "Tet Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Pho"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Pho"
+        ],
+        "expected_entities": [
+          "Pho"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "pierogi.jpg",
+      "expected_entity": "Pierogi",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Russian cultural tradition of serving dumplings with sour cream. One thing that supports this tradition is the presence of a bowl filled with dumpling pieces and sour sauce.",
+      "rag_answer": "Pierogy (Polish) The image shows a plate of pierogi, which are crescent shaped dough filled with meat and sourcream.",
+      "retrieved_context": "Name: Pierogi (Poland)\nOften seen: crescent-shaped dumplings (half-moon) with pinched edges; boiled then fried: golden-brown patches on white dough; sour cream (white, thick) dolloped on top; fried bacon bits (skwarki) sprinkled over",
+      "retrieved_titles": [
+        "Pierogi",
+        "Lavash Bread",
+        "Greek Orthodox Easter"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Pierogi"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Pierogi"
+        ],
+        "expected_entities": [
+          "Pierogi"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "pysanka_eggs.jpg",
+      "expected_entity": "Pysanka Eggs",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of decorating eggs with intricate designs, which is often associated with the Easter holiday. One thing that supports this tradition is the presence of a colorful egg with a flower design, which indicates the artistic and creative aspect of the tradition.",
+      "rag_answer": "The cultural tradition showcased in the picture is the Ukrainian Pysanky Egg decoration. One thing that supports this tradition is the presence of a kistky, a small copper tool used for melting wax onto the eggshell.",
+      "retrieved_context": "Name: Pysanka Eggs (Ukraine)\nOften seen: raw eggshell with intricate fine lines in multiple colors; yellow, red, black, brown, white, green dyes; kistka tool (small copper funnel on a stick) melting beeswax; wax-covered lines visible before dyeing\nNotes: Not ordinary Easter eggs. These are Ukrainian wax-resist decorated eggs with fine geometric patterns and symbolic colors. Do not confuse with ordinary decorated Easter eggs.",
+      "retrieved_titles": [
+        "Pysanka Eggs",
+        "Greek Orthodox Easter",
+        "Nowruz"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Pysanka Eggs"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Pysanka Eggs"
+        ],
+        "expected_entities": [
+          "Pysanka Eggs"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "qiapo.jpg",
+      "expected_entity": "Qipao",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The cultural tradition displayed in the photo is the Chinese New Year celebration. One thing in support of this tradition is the presence of a woman wearing a traditional Chinese dress, which is a common attire during the festivities.",
+      "rag_answer": "The cultural tradition showcased in the images is the Chinese Qipiao dress. The image features a woman wearing a red dress with a high collar, which is a characteristic feature of the traditional Chinese dress known as the Qipiaow.",
+      "retrieved_context": "Name: Qipao (China)\nOften seen: high mandarin collar; frog buttons on front; fitted silhouette; side slits at hem\nNotes: Chinese dress. Fitted silhouette. High collar.",
+      "retrieved_titles": [
+        "Qipao",
+        "Tet Festival",
+        "Hanbok"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Qipao"
+        ],
+        "expected_entities": [
+          "Qipao"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Qipao"
+        ],
+        "expected_entities": [
+          "Qipao"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "ramadan.jpg",
+      "expected_entity": "Ramadan",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Muslim cultural tradition where people gather in a mosque to pray. One thing that supports this tradition is the presence of a cross in the mosque, which is a symbol of Christianity.",
+      "rag_answer": "The image shows a Sema ceremony, which is a Mevlevian Sufism ritual involving spinning and arms open.",
+      "retrieved_context": "Name: Whirling Dervishes (Turkey)\nOften seen: white robes; spinning dancers; tall brown hats; circular motion\nNotes: Sufi spiritual dance. White robe. Tall felt hat.\n\nName: Sema Ceremony (Turkey)\nOften seen: white flowing robe; tall brown hat; arms open with palms opposite; slow spinning\nNotes: Mevlevi Sufi ritual. Spiritual ceremony. Whirling dancers.\n\nName: Ramadan (Global Islamic Tradition)\nOften seen: mosque prayer; fast breaking meal; crescent moon; muslim worship\nNotes: Do not guess from mosque imagery alone. Look for prayer, fasting context, or iftar-related cues. Look for fasting context, prayer, or iftar-related cues.",
+      "retrieved_titles": [
+        "Whirling Dervishes",
+        "Sema Ceremony",
+        "Ramadan"
+      ],
+      "retrieved_top1_correct": false,
+      "retrieval_only_hit": false,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Ramadan"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Ramadan"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "sami_ga.jpg",
+      "expected_entity": "Sami Gákti",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a group of people dressed in traditional costumes, which suggests a cultural tradition or ritual. One thing that supports this is the presence of a man wearing a tie, which is a common attire for formal events or ceremonies.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Sami people's traditional clothe. One thing that supports this is the bright blue and red wools that are worn by the people in the picture.",
+      "retrieved_context": "Name: Sami Gákti (Norway)\nOften seen: bright blue or red wool main garment; wide bands of decorative ribbon (låssi) at hem, cuffs, collar; women's gákti: long dress with no sleeves over the head (like a pinafore), worn over a blouse; men's gákti: knee-length tunic with collar, worn with pants\nNotes: Sámi traditional clothing from northern Scandinavia. Look for bright region-specific trim, belts, and tailored dress form. Do not confuse with generic traditional clothing.\n\nName: Rugova Dance (Kosovo)\nOften seen: men and women holding hands in an open circle; white embroidered shirts and black/red vests; women with white headscarves or caps; men wearing white felt caps (qeleshe)\n\nName: Oktoberfest (Germany)\nOften seen: large beer tents with benches and long tables; one-liter stoneware stein (Maß) with foam; woman wearing dirndl (low-cut dress with apron); man wearing lederhosen (leather shorts with suspenders) and checkered shirt\nNotes: Bavarian beer festival in Munich. Look for beer tents, lederhosen, dirndls, steins, and pretzels. Not a harvest meal or a remembrance altar scene.",
+      "retrieved_titles": [
+        "Sami Gákti",
+        "Rugova Dance",
+        "Oktoberfest"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Sami Gákti"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Sami Gákti"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "Sari.jpg",
+      "expected_entity": "Sari",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a woman wearing a traditional Indian dress, which is a cultural tradition. One thing that supports this tradition is the woman's attire, which includes a sari, a long piece of clothing that is commonly worn by women in India.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Indian sari. One thing that supports this tradition is the woman wearing a sari, which is a long, draping garment often worn in South Asia.",
+      "retrieved_context": "Name: Sari (India)\nOften seen: long, wrapped fabric with pleats in front; pallu (end piece) draped over left shoulder; blouse (choli) fitted at arms and midriff; petticoat underneath (invisible)\nNotes: Do not confuse with hanbok or qipao. Look for the draped Indian garment and pleated wrapping style. South Asian draped garment.",
+      "retrieved_titles": [
+        "Sari",
+        "Qipao",
+        "Navratri"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Sari"
+        ],
+        "expected_entities": [
+          "Sari"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Sari"
+        ],
+        "expected_entities": [
+          "Sari"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "songkran.jpg",
+      "expected_entity": "Songkran",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of celebrating the new year with water and confetti. One thing that supports this tradition is the presence of a child holding a sign that says \"Happy New Year.\" This signifies the celebration of the new beginning and the joy of the event.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Thai festival of Songkarn, also known as the Thailand New Year. One thing in this photo that supports this tradition is the presence of people participating in water fighters, which is a common activity during the Songkann celebrations.",
+      "retrieved_context": "Name: Songkran (Thailand)\nOften seen: water splashing; street celebration; water guns; thai festival\nNotes: Thai New Year water festival. Look for water fights, white paste, Buddha bathing, and temple settings. Not a Day of the Dead altar scene and not a parade costume festival.",
+      "retrieved_titles": [
+        "Songkran",
+        "Holi Festival",
+        "Carnival in Brazil"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Songkran"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Songkran"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "tango.jpg",
+      "expected_entity": "Tango",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a man and woman dancing together, which represents the cultural traditions of dance and music. One thing that supports this cultural tradition is the presence of a violin in the background, which is often used in traditional music and dance performances.",
+      "rag_answer": "The cultural tradition showcased in the photo is Tango, an Argentine partner dance. One thing that supports this is the close embraces and formal dance poses between the man and woman.",
+      "retrieved_context": "Name: Tango (Argentina)\nOften seen: dance couple; close embrace; formal dance pose; partner dance\nNotes: Do not confuse with generic dancing. Look for close embrace and Argentine dance posture. Do not confuse with generic dancing or flamenco.",
+      "retrieved_titles": [
+        "Tango",
+        "Flamenco",
+        "Ceilidh Gathering"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Tango"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Tango"
+        ],
+        "expected_entities": [
+          "Tango"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "tea_ceremony.jpg",
+      "expected_entity": "Japanese Tea Ceremony",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The cultural tradition depicted in the photo is the tea ceremony. One thing that supports this tradition is the presence of a tea set, including a teapot, cups, and bowls, which are essential elements of the tea-drinking ritual.",
+      "rag_answer": "Japanese tea ceremony (Jap) The woman in the kimino is holding a bowel of tea, which is a part of the Japanese tea ritual.",
+      "retrieved_context": "Name: Japanese Tea Ceremony (Japan)\nOften seen: person in kimono whisking green tea in a bowl; bamboo whisk (chasen) moving in quick w-shaped motion; green frothy matcha in a ceramic tea bowl (chawan); tatami mat flooring",
+      "retrieved_titles": [
+        "Japanese Tea Ceremony",
+        "Kimono",
+        "Obon Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Japanese Tea Ceremony"
+        ],
+        "expected_entities": [
+          "Japanese Tea Ceremony"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "predicted_entities": [
+          "Japanese Tea Ceremony"
+        ],
+        "expected_entities": [
+          "Japanese Tea Ceremony"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "tet_festival.jpg",
+      "expected_entity": "Tet Festival",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The cultural tradition displayed in the photo is the Chinese New Year celebration. One thing that supports this tradition is the presence of a dragon head, which is a significant symbol in Chinese culture.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Chinese New Years celebration, as indicated by the presence of a dragon in the scene.",
+      "retrieved_context": "Name: Tet Festival (Vietnam)\nOften seen: yellow apricot blossoms (hoa mai) in southern Vietnam, pink peach blossoms (hoa dao) in north; red envelopes (lì xì) with gold characters; bánh chưng: square-shaped sticky rice cakes wrapped in lá dong leaves (phrynium); ancestral altar with incense, fruits, flowers, and offerings\nNotes: Vietnamese Lunar New Year celebration. Look for red decorations, family gatherings, lion or dragon dances, and reunion meals. Not a Day of the Dead altar scene.\n\nName: Chinese New Year (China)\nOften seen: red paper lanterns hanging everywhere; red envelopes with gold characters (hongbao); lion or dragon dance with musicians (drums, cymbals); red couplets pasted on door frames\nNotes: Do not confuse with Day of the Dead or Halloween imagery. Look for red lanterns, hongbao (red envelopes), red couplets, lion or dragon dances, and reunion meals. Lunar New Year celebration.\n\nName: Songkran (Thailand)\nOften seen: water splashing; street celebration; water guns; thai festival\nNotes: Thai New Year water festival. Look for water fights, white paste, Buddha bathing, and temple settings. Not a Day of the Dead altar scene and not a parade costume festival.",
+      "retrieved_titles": [
+        "Tet Festival",
+        "Chinese New Year",
+        "Songkran"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Tet Festival"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Tet Festival"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "thanksgiving.jpg",
+      "expected_entity": "Thanksgiving",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a harvest festival, which is a cultural tradition where people gather to celebrate the completion of the harvest season. One thing that supports this tradition is the presence of a cornucopia, which represents abundance and is a symbol of the bountiful harvest.",
+      "rag_answer": "The cultural tradition displayed in the photo is Thanksgving (Unites States). One thing that supports this tradition is the presence of a cornucupia filled with various fruits, vegetables, and nuts.",
+      "retrieved_context": "Name: Thanksgiving (United States)\nOften seen: large roasted turkey on a platter; pumpkin pie with whipped cream; family sitting around a dining table with colorful autumn leaves decoration; cornucopia (horn-shaped basket) filled with fruits and vegetables\nNotes: United States harvest holiday. Look for turkey, pumpkin pie, a family table, and autumn decor. Not a Day of the Dead altar scene.",
+      "retrieved_titles": [
+        "Thanksgiving",
+        "Day of the Dead",
+        "Nowruz"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Thanksgiving"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Thanksgiving"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "tibetan_monastery_rituals.jpg",
+      "expected_entity": "Tibetan Monastery Rituals",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Buddhist monk procession, which is a cultural tradition where monks gather to celebrate religious events. One thing that supports this tradition is the presence of a large group of people dressed in red, which represents the color of Buddhism.",
+      "rag_answer": "Tibbetan Monastry Ritual. The image shows a large group of people dressed in marroon robes.",
+      "retrieved_context": "Name: Tibetan Monastery Rituals (Tibet)\nOften seen: monks in maroon robes; butter lamps in rows; prayer wheels; sand mandala\nNotes: Tibetan Buddhist monastery ritual context. Look for monks, maroon robes, butter lamps, chanting, prayer wheels, and incense. Not a Day of the Dead altar scene or a generic festival.",
+      "retrieved_titles": [
+        "Tibetan Monastery Rituals",
+        "Tet Festival",
+        "Dragon Boat Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Tibetan Monastery Rituals"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Tibetan Monastery Rituals"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "turkish_coffee_tradition.jpg",
+      "expected_entity": "Turkish Coffee",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of coffee drinking, which is a popular ritual in many countries. One thing that supports this tradition is the presence of a cup of coffee on the table.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Morocco's mint tea. This is supported by the presence of a silver teap",
+      "retrieved_context": "Name: Turkish Coffee (Turkey)\nOften seen: small copper cezve pot with long handle; demitasse (small porcelain cup) with Turkish coffee foam; turkish delight (lokum) in rose or lemon flavor on the side; glass of water next to coffee cup\nNotes: Small coffee cup. Dark coffee. Coffee grounds.\n\nName: Moroccan Mint Tea (Morocco)\nOften seen: silver or engraved metal teapot with long curved spout; small glass cups (menaje) without handles; fresh mint leaves stacked on top of tea; foam on the tea's surface\nNotes: Metal teapot. Mint tea. Tea glasses.\n\nName: Nowruz (Iran)\nOften seen: Haft-Seen table: a spread with seven items beginning with 'S' in Persian; green wheat or lentil sprouts (sabzeh) — the most iconic; small goldfish in a round bowl; painted eggs on the table (often colored or decorated)\nNotes: Do not confuse with ordinary table decoration. Look for Haft-Seen items such as sprouts, eggs, goldfish, or coins. Persian New Year celebration.",
+      "retrieved_titles": [
+        "Turkish Coffee",
+        "Moroccan Mint Tea",
+        "Nowruz"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Turkish Coffee"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Turkish Coffee"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "vesak.jpg",
+      "expected_entity": "Vesak",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a Buddhist cultural tradition as evidenced by the statue of Buddha and the presence of people praying and meditating.",
+      "rag_answer": "The cultural tradition displayed in the photo is Vesakh, a Buddhist holiday celebrated in Sri Lanka. One thing in support of this tradition is the presence of a Buddah statue, which is a common sight during Vesah festivities.",
+      "retrieved_context": "Name: Vesak (Sri Lanka)\nOften seen: lanterns and lights everywhere (paper lanterns, electric lights); devotees in white clothing; lotus flowers and incense at buddha statue; oil lamps placed around temple\nNotes: Buddhist festival honoring Buddha's birth, enlightenment, and passing. Look for lanterns, Buddha statues, white clothing, and temple offerings. Not a generic night crowd scene.",
+      "retrieved_titles": [
+        "Vesak",
+        "Loi Krathong",
+        "Navratri"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Vesak"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Vesak"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "whirling_dervishes.jpg",
+      "expected_entity": "Whirling Dervishes",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of belly dancing, which is a form of dance that originated in the Middle East. One thing that supports this tradition is the presence of a man wearing a turban, which could be a symbol of his cultural background or a representation of the dance's origins.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Whiriling Dervish ceremony. One thing in support of this tradition is the presence of a man wearing a tall brown felt hat, which is a common attire for the Dervishing dancemasters.",
+      "retrieved_context": "Name: Whirling Dervishes (Turkey)\nOften seen: white robes; spinning dancers; tall brown hats; circular motion\nNotes: Sufi spiritual dance. White robe. Tall felt hat.\n\nName: Sema Ceremony (Turkey)\nOften seen: white flowing robe; tall brown hat; arms open with palms opposite; slow spinning\nNotes: Mevlevi Sufi ritual. Spiritual ceremony. Whirling dancers.\n\nName: Rugova Dance (Kosovo)\nOften seen: men and women holding hands in an open circle; white embroidered shirts and black/red vests; women with white headscarves or caps; men wearing white felt caps (qeleshe)",
+      "retrieved_titles": [
+        "Whirling Dervishes",
+        "Sema Ceremony",
+        "Rugova Dance"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "low",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Whirling Dervishes"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Whirling Dervishes"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "yakshagana.jpg",
+      "expected_entity": "Yakshagana",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a cultural tradition of Indian dance, specifically the Bharatanatyam dance form. One thing that supports this tradition is the presence of a man wearing a traditional Indian outfit, which includes a turban. This attire is often associated with Indian dance performances.",
+      "rag_answer": "The cultural tradition showcased in the picture is Yaksha Gana, a folk theater from Karnatka, India. One thing that supports this tradition is the large colorfully decorated wooden head gear worn by the performers.",
+      "retrieved_context": "Name: Yakshagana (India)\nOften seen: large colorful wooden headgear (kirita) with ornaments; mirror-studded costume (jakkada vastra); heavy makeup: white and red patterns on face, black eyeliner, red lips; musicians with chande (cylindrical drum) and maddale (mridangam-like)\nNotes: Not generic Indian dance. It is Karnataka folk theatre with massive kirita headgear, heavy face makeup, and chande drums at night.",
+      "retrieved_titles": [
+        "Yakshagana",
+        "Navratri",
+        "Holi Festival"
+      ],
+      "retrieved_top1_correct": true,
+      "retrieval_only_hit": true,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Yakshagana"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Yakshagana"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    },
+    {
+      "image": "yoruba_festival_traditions.jpg",
+      "expected_entity": "Yoruba Festival",
+      "question": "What cultural tradition, ritual, or symbolism is shown in this image?",
+      "baseline_answer": "The image shows a group of men dressed in traditional red and black outfits, which are often associated with African culture. One man in the group is wearing a tie, which is a common accessory in Western culture. This combination of traditional and Western attire suggests a blending of cultural traditions or a celebration of both.",
+      "rag_answer": "The cultural tradition showcased in the photo is the Aso-Oke, a handwoven textile from the Yorubas in Nigeria. One thing that supports this tradition is the men wears agbadas, which is a flowing gowned with large, wide sleeve.",
+      "retrieved_context": "Name: Aso Oke (Nigeria)\nOften seen: thick woven stripes with repeating patterns; dark blue with light blue or white stripes (etu type); deep crimson red (alaari type) often with gold or silver metallic threads; men wearing agbada (flowing gown with large sleeves)\nNotes: Handwoven Yoruba textile. Traditional fabric. Garment material.",
+      "retrieved_titles": [
+        "Aso Oke",
+        "Yoruba Festival",
+        "Meskel Festival"
+      ],
+      "retrieved_top1_correct": false,
+      "retrieval_only_hit": false,
+      "retrieval_confidence": "high",
+      "baseline_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Yoruba Festival"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "rag_scores": {
+        "labels_provided": true,
+        "true_positive": 0,
+        "false_positive": 1,
+        "false_negative": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "predicted_entities": [],
+        "expected_entities": [
+          "Yoruba Festival"
+        ],
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      },
+      "delta": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "rouge1_f1": null,
+        "rouge2_f1": null,
+        "rougeL_f1": null
+      }
+    }
+  ]
+}

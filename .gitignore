@@ -46,4 +46,4 @@ evaluation/results/*.json
 !.vscode/settings.json
 !.vscode/extensions.json
 .DS_Store
-Thumbs.db
+Thumbs.dbresults/*_smoke*

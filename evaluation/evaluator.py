@@ -1,4 +1,5 @@
 import re
+import unicodedata
 from collections import Counter
 from typing import Dict, List, Optional, Any
 
@@ -27,7 +28,8 @@ class CulturalEvaluator:
     @staticmethod
     def _normalize(text: str) -> str:
         """Normalize text for entity matching."""
-        text = (text or "").strip().lower()
+        text = unicodedata.normalize("NFKD", text or "")
+        text = "".join(c for c in text if not unicodedata.combining(c)).strip().lower()
         text = re.sub(r"[_-]+", " ", text)
         text = re.sub(r"[^a-z0-9\s']", " ", text)
         return re.sub(r"\s+", " ", text).strip()
